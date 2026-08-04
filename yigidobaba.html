@@ -1,0 +1,21 @@
+<!doctype html><html lang=tr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>yigidobaba</title><style>
+body{font-family:Arial;background:#111;color:#eee;max-width:900px;margin:auto;padding:20px}
+.box{background:#1e1e1e;padding:15px;border-radius:10px;margin:12px 0}
+input,select,button{padding:8px;margin:4px}button{background:#b30000;color:#fff;border:0}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #444;padding:6px}
+</style></head><body><h1>yigidobaba</h1>
+<div class=box><h3>Hesap Ekle</h3><input id=n placeholder="İsim"><select id=s></select><input id=x type=number placeholder=X><input id=z type=number placeholder=Z><button onclick=add()>Kaydet</button></div>
+<div class=box><h3>En Yakın Hesabı Bul</h3><select id=fs></select><input id=fx type=number placeholder=X><input id=fz type=number placeholder=Z><button onclick=findN()>Bul</button><div id=r></div></div>
+<div class=box><table><thead><tr><th>İsim</th><th>Sunucu</th><th>X</th><th>Z</th><th></th></tr></thead><tbody id=t></tbody></table></div>
+<script>
+const sv=["Sancak","Yakamoz","Avrasya","Pruva","Velena","Flador","Astra"];[s,fs].forEach(e=>sv.forEach(v=>e.add(new Option(v,v))));
+let d=JSON.parse(localStorage.getItem("yigidobabaData")||"[]");
+function save(){localStorage.setItem("yigidobabaData",JSON.stringify(d));draw()}
+function add(){d.push({n:n.value,s:s.value,x:+x.value,z:+z.value});n.value=x.value=z.value="";save()}
+function del(i){d.splice(i,1);save()}
+function draw(){t.innerHTML="";d.forEach((a,i)=>t.innerHTML+=`<tr><td>${a.n}</td><td>${a.s}</td><td>${a.x}</td><td>${a.z}</td><td><button onclick=del(${i})>Sil</button></td></tr>`)}
+function findN(){let arr=d.filter(a=>a.s==fs.value);if(!arr.length){r.textContent="Hesap yok";return}let X=+fx.value,Z=+fz.value,b,dist=1e9;arr.forEach(a=>{let m=Math.hypot(a.x-X,a.z-Z);if(m<dist){dist=m;b=a}});let dx=Math.abs(b.x-X),dz=Math.abs(b.z-Z);
+r.innerHTML=`<h3>${b.n}</h3>Sunucu: ${b.s}<br>Koordinat: X:${b.x} Z:${b.z}<br>X Farkı: ${dx} blok<br>Z Farkı: ${dz} blok<br><b>Toplam Uzaklık: ${dx+dz} blok</b><br>Düz Mesafe: ${dist.toFixed(2)} blok`;}
+draw();
+</script></body></html>
